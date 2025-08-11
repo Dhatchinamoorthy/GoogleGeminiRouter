@@ -1,0 +1,135 @@
+{
+  "info": {
+    "_postman_id": "gemini-router-collection",
+    "name": "Google Gemini Router",
+    "description": "A FastAPI-based proxy server that routes requests to Google's Gemini API with bearer token authentication.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        },
+        "description": "Check if the server is running and healthy."
+      },
+      "response": []
+    },
+    {
+      "name": "List Models",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{google_api_key}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/v1/models",
+          "host": ["{{base_url}}"],
+          "path": ["v1", "models"]
+        },
+        "description": "List all available Gemini models."
+      },
+      "response": []
+    },
+    {
+      "name": "Chat Completions",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{google_api_key}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"{{default_model}}\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Hello, how are you?\"\n    }\n  ],\n  \"stream\": false\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/chat/completions",
+          "host": ["{{base_url}}"],
+          "path": ["v1", "chat", "completions"]
+        },
+        "description": "Generate chat completions using Gemini models."
+      },
+      "response": []
+    },
+    {
+      "name": "Chat Completions (Xcode Style)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{google_api_key}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"models/gemini-2.0-flash\",\n  \"messages\": [\n    {\n      \"content\": \"You are a coding assistant--with access to tools--specializing in analyzing codebases. Your job is to answer questions, provide insights, and suggest improvements when the user asks questions.\",\n      \"role\": \"system\"\n    },\n    {\n      \"content\": \"Write a simple Hello World function in Swift\",\n      \"role\": \"user\"\n    }\n  ],\n  \"stream\": true,\n  \"tools\": []\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/chat/completions",
+          "host": ["{{base_url}}"],
+          "path": ["v1", "chat", "completions"]
+        },
+        "description": "Generate chat completions in Xcode-compatible format with system and user messages."
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8787",
+      "type": "string"
+    },
+    {
+      "key": "google_api_key",
+      "value": "your-google-api-key-here",
+      "type": "string"
+    },
+    {
+      "key": "default_model",
+      "value": "gemini-1.5-flash",
+      "type": "string"
+    }
+  ]
+}
