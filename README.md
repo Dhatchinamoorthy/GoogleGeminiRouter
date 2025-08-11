@@ -10,7 +10,7 @@ A FastAPI-based proxy server that routes requests to Google's Gemini API with be
 - 🔐 **Bearer Token Authentication** - Secure API access with token-based authentication
 - 🌐 **Corporate Network Support** - Handles SSL certificate issues in corporate environments
 - 🔄 **Request Transformation** - Converts between different API formats (OpenAI-style to Gemini)
-- 📡 **Multiple Endpoints** - Supports chat completions, embeddings, and model listing
+- 📡 **Multiple Endpoints** - Supports chat completions, and model listing
 - 🚀 **Streaming Support** - Real-time streaming responses for chat completions
 - 🛡️ **CORS Enabled** - Cross-origin resource sharing support
 - ⚡ **FastAPI Powered** - High-performance async API framework
@@ -21,7 +21,6 @@ A FastAPI-based proxy server that routes requests to Google's Gemini API with be
 | ---------------------- | ------ | ---------------------------- |
 | `/v1/models`           | GET    | List available Gemini models |
 | `/v1/chat/completions` | POST   | Generate chat completions    |
-| `/v1/embeddings`       | POST   | Generate text embeddings     |
 | `/health`              | GET    | Health check endpoint        |
 
 ## Installation
@@ -93,20 +92,7 @@ curl -X POST \
   http://localhost:8787/v1/chat/completions
 ```
 
-#### 3. Embeddings
-
-```bash
-curl -X POST \
-  -H "Authorization: Bearer your-google-api-key" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "models/embedding-001",
-    "input": "Hello world"
-  }' \
-  http://localhost:8787/v1/embeddings
-```
-
-#### 4. Health Check
+#### 3. Health Check
 
 ```bash
 curl http://localhost:8787/health
@@ -195,35 +181,6 @@ Authorization: Bearer your-google-api-key
     "prompt_tokens": 1,
     "completion_tokens": 8,
     "total_tokens": 9
-  }
-}
-```
-
-### Embeddings
-
-**Request:**
-
-```json
-{
-  "model": "models/embedding-001",
-  "input": "Hello world"
-}
-```
-
-**Response:**
-
-```json
-{
-  "data": [
-    {
-      "embedding": [0.1, 0.2, 0.3, ...],
-      "index": 0
-    }
-  ],
-  "model": "models/embedding-001",
-  "usage": {
-    "prompt_tokens": 2,
-    "total_tokens": 2
   }
 }
 ```
